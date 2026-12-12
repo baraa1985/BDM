@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDM — تنزيل التطبيق</title>
+<meta name="description" content="BDM: منزّل الفيديو والملفات لأندرويد — يوتيوب، إنستغرام، تيك توك، فيسبوك، X والروابط المباشرة.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://baraa1985.github.io/BDM/">
+<style>
+  :root { --bg:#0B1117; --surface:#141C24; --border:#22303C; --text:#E6EDF3; --muted:#9AA7B4; --accent:#22D3EE; --on-accent:#06222A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, "Segoe UI", Tahoma, sans-serif; line-height:1.7; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 48px; }
+  header { display:flex; align-items:center; gap:16px; }
+  header img { width:72px; height:72px; border-radius:18px; }
+  h1 { margin:0; font-size:2rem; }
+  .tag { color:var(--muted); margin:2px 0 0; }
+  .lang { margin-inline-start:auto; background:none; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:8px 12px; font:inherit; cursor:pointer; min-height:44px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; margin-top:24px; }
+  .download { display:flex; align-items:center; justify-content:center; gap:10px; background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:700; font-size:1.15rem; border-radius:14px; padding:16px; min-height:56px; }
+  .download:focus-visible, .lang:focus-visible, a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .meta { color:var(--muted); font-size:.9rem; text-align:center; margin:10px 0 0; }
+  .others { text-align:center; font-size:.9rem; margin:6px 0 0; }
+  .counter { text-align:center; }
+  .counter .num { font-size:3rem; font-weight:800; line-height:1.1; letter-spacing:-1px; font-variant-numeric: tabular-nums; direction:ltr; display:inline-block; }
+  .counter .lbl { color:var(--muted); margin:4px 0 0; }
+  .counter .sub { color:var(--muted); font-size:.9rem; margin:2px 0 0; }
+  a { color:var(--accent); }
+  h2 { font-size:1.15rem; margin:0 0 8px; }
+  ol, ul { margin:0; padding-inline-start:22px; }
+  li { margin:4px 0; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:28px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  [lang-en] { display:none; }
+  html[lang="en"] [lang-ar] { display:none; }
+  html[lang="en"] [lang-en] { display:revert; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="" width="72" height="72">
+    <div>
+      <h1>BDM</h1>
+      <p class="tag" style="margin:0;letter-spacing:.08em" dir="ltr">Baraa Download Manager</p>
+      <p class="tag" lang-ar>منزّل الفيديو والملفات لأندرويد</p>
+      <p class="tag" lang-en>Video and file downloader for Android</p>
+    </div>
+    <button class="lang" id="lang" type="button">English</button>
+  </header>
+
+  <section class="card" aria-labelledby="dl">
+    <h2 id="dl" class="sr" lang-ar>التنزيل</h2>
+    <h2 class="sr" lang-en>Download</h2>
+    <a class="download" id="apk" href="https://github.com/baraa1985/edm-releases/releases/latest">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M5 20h14"/></svg>
+      <span lang-ar>تنزيل لأندرويد</span><span lang-en>Download for Android</span>
+    </a>
+    <p class="meta" id="meta" aria-live="polite"></p>
+    <p class="others">
+      <span lang-ar>هاتف قديم (32-bit)؟</span><span lang-en>Older 32-bit phone?</span>
+      <a id="v7" href="https://github.com/baraa1985/edm-releases/releases/latest">armeabi-v7a</a>
+      · <a href="https://github.com/baraa1985/edm-releases/releases/latest"><span lang-ar>كل الملفات</span><span lang-en>All files</span></a>
+    </p>
+  </section>
+
+  <section class="card counter" aria-labelledby="cnt-ar" hidden id="counter">
+    <h2 id="cnt-ar" class="sr" lang-ar>عدد التنزيلات</h2><h2 class="sr" lang-en>Download count</h2>
+    <div class="num" id="total">0</div>
+    <p class="lbl" lang-ar>مرة نُزّل فيها التطبيق أو حُدّث</p>
+    <p class="lbl" lang-en>downloads and updates</p>
+    <p class="sub" id="latest" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2 lang-ar>التثبيت</h2><h2 lang-en>Install</h2>
+    <ol lang-ar>
+      <li>اضغط «تنزيل لأندرويد» وافتح الملف بعد اكتماله.</li>
+      <li>إن سألك الهاتف، اسمح بالتثبيت من هذا المصدر.</li>
+      <li>بعد ذلك يتحقق التطبيق من التحديثات ويثبّتها بنفسه.</li>
+    </ol>
+    <ol lang-en>
+      <li>Tap “Download for Android” and open the file when it finishes.</li>
+      <li>If your phone asks, allow installs from this source.</li>
+      <li>From then on the app checks for updates and installs them itself.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2 lang-ar>ماذا يفعل؟</h2><h2 lang-en>What it does</h2>
+    <ul lang-ar>
+      <li>تنزيل من يوتيوب وإنستغرام وتيك توك وفيسبوك وX ومئات المواقع، والروابط المباشرة.</li>
+      <li>استكمال التنزيل تلقائياً بعد انقطاع الإنترنت.</li>
+      <li>بحث يوتيوب وميوزك، واستماع في الخلفية مع قائمة «التالي».</li>
+      <li>مكتبتي: المفضّلة والسجل والملفات المنزّلة بلا إنترنت.</li>
+    </ul>
+    <ul lang-en>
+      <li>Downloads from YouTube, Instagram, TikTok, Facebook, X, hundreds of sites, and direct links.</li>
+      <li>Resumes automatically after the internet drops.</li>
+      <li>YouTube and Music search, background listening with “up next”.</li>
+      <li>Library: favourites, history and offline downloads.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p lang-ar>نزّل فقط المحتوى الذي تملكه أو لديك إذن بتنزيله، والتزم بشروط كل منصة وحقوق النشر.</p>
+    <p lang-en>Only download content you own or have permission to download, and follow each platform’s terms and copyright.</p>
+  </footer>
+</main>
+<script>
+  // Language: Arabic by default, English for non-Arabic browsers or on tap.
+  const root = document.documentElement, btn = document.getElementById('lang');
+  function setLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    btn.textContent = l === 'ar' ? 'English' : 'العربية';
+    document.title = l === 'ar' ? 'BDM — تنزيل التطبيق' : 'BDM — Download';
+    showMeta();
+    if (counts) { showCounter(); document.getElementById('total').textContent = fmt(counts.total); }
+  }
+  btn.addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+
+  // Latest version and size from GitHub (the links work without it too).
+  let release = null;
+  function showMeta() {
+    const m = document.getElementById('meta');
+    if (!release) { m.textContent = ''; return; }
+    const apk = release.assets.find(a => /arm64-v8a\.apk$/.test(a.name));
+    const size = apk ? (apk.size / 1048576).toFixed(0) + ' MB' : '';
+    const date = new Date(release.published_at).toLocaleDateString(root.lang === 'ar' ? 'ar' : 'en');
+    m.textContent = root.lang === 'ar'
+      ? `الإصدار ${release.tag_name.replace(/^v/, '')} · ${size} · ${date}`
+      : `Version ${release.tag_name.replace(/^v/, '')} · ${size} · ${date}`;
+    if (apk) document.getElementById('apk').href = apk.browser_download_url;
+    const v7 = release.assets.find(a => /armeabi-v7a\.apk$/.test(a.name));
+    if (v7) document.getElementById('v7').href = v7.browser_download_url;
+  }
+  fetch('https://api.github.com/repos/baraa1985/edm-releases/releases/latest')
+    .then(r => r.ok ? r.json() : null)
+    .then(r => { release = r; showMeta(); })
+    .catch(() => {});
+
+  // Counter: GitHub counts every download of the APK files, whether from
+  // this page or from the app's own update, so the sum is "downloads +
+  // updates" across all versions.
+  let counts = null;
+  function fmt(n) { return n.toLocaleString(root.lang === 'ar' ? 'ar' : 'en'); }
+  function showCounter() {
+    if (!counts) return;
+    document.getElementById('counter').hidden = false;
+    document.getElementById('latest').textContent = root.lang === 'ar'
+      ? `منها ${fmt(counts.latest)} للإصدار ${counts.version}`
+      : `${fmt(counts.latest)} of them for version ${counts.version}`;
+  }
+  function countUp(target) {
+    const el = document.getElementById('total');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || target < 2) { el.textContent = fmt(target); return; }
+    const t0 = performance.now(), dur = 1200;
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(target * e));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  fetch('https://api.github.com/repos/baraa1985/edm-releases/releases?per_page=100')
+    .then(r => r.ok ? r.json() : null)
+    .then(list => {
+      if (!Array.isArray(list) || !list.length) return;
+      const apks = rel => rel.assets.filter(a => /\.apk$/.test(a.name)).reduce((s, a) => s + a.download_count, 0);
+      // Test builds (pre-releases) are not public yet: not counted.
+      const published = list.filter(r => !r.draft && !r.prerelease);
+      counts = {
+        total: published.reduce((s, r) => s + apks(r), 0),
+        latest: apks(published[0]),
+        version: published[0].tag_name.replace(/^v/, ''),
+      };
+      showCounter();
+      countUp(counts.total);
+    })
+    .catch(() => {});
+
+  setLang((navigator.language || 'ar').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+</script>
+</body>
+</html>
