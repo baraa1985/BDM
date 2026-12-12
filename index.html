@@ -53,15 +53,15 @@
   <section class="card" aria-labelledby="dl">
     <h2 id="dl" class="sr" lang-ar>التنزيل</h2>
     <h2 class="sr" lang-en>Download</h2>
-    <a class="download" id="apk" href="https://github.com/baraa1985/edm-releases/releases/latest">
+    <a class="download" id="apk" href="https://github.com/baraa1985/BDM/releases/latest">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M5 20h14"/></svg>
       <span lang-ar>تنزيل لأندرويد</span><span lang-en>Download for Android</span>
     </a>
     <p class="meta" id="meta" aria-live="polite"></p>
     <p class="others">
       <span lang-ar>هاتف قديم (32-bit)؟</span><span lang-en>Older 32-bit phone?</span>
-      <a id="v7" href="https://github.com/baraa1985/edm-releases/releases/latest">armeabi-v7a</a>
-      · <a href="https://github.com/baraa1985/edm-releases/releases/latest"><span lang-ar>كل الملفات</span><span lang-en>All files</span></a>
+      <a id="v7" href="https://github.com/baraa1985/BDM/releases/latest">armeabi-v7a</a>
+      · <a href="https://github.com/baraa1985/BDM/releases/latest"><span lang-ar>كل الملفات</span><span lang-en>All files</span></a>
     </p>
   </section>
 
@@ -135,7 +135,7 @@
     const v7 = release.assets.find(a => /armeabi-v7a\.apk$/.test(a.name));
     if (v7) document.getElementById('v7').href = v7.browser_download_url;
   }
-  fetch('https://api.github.com/repos/baraa1985/edm-releases/releases/latest')
+  fetch('https://api.github.com/repos/baraa1985/BDM/releases/latest')
     .then(r => r.ok ? r.json() : null)
     .then(r => { release = r; showMeta(); })
     .catch(() => {});
@@ -163,7 +163,7 @@
       if (k < 1) requestAnimationFrame(step);
     })(t0);
   }
-  fetch('https://api.github.com/repos/baraa1985/edm-releases/releases?per_page=100')
+  fetch('https://api.github.com/repos/baraa1985/BDM/releases?per_page=100')
     .then(r => r.ok ? r.json() : null)
     .then(list => {
       if (!Array.isArray(list) || !list.length) return;
