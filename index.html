@@ -167,7 +167,11 @@
     .then(r => r.ok ? r.json() : null)
     .then(list => {
       if (!Array.isArray(list) || !list.length) return;
-      const apks = rel => rel.assets.filter(a => /\.apk$/.test(a.name)).reduce((s, a) => s + a.download_count, 0);
+      // Downloads made while checking a release after publishing it, not by
+      // people: taken off that release's count.
+      const checks = { 'v1.0.11': 4 };
+      const apks = rel => Math.max(0,
+        rel.assets.filter(a => /\.apk$/.test(a.name)).reduce((s, a) => s + a.download_count, 0) - (checks[rel.tag_name] || 0));
       // Test builds (pre-releases) are not public yet: not counted.
       const published = list.filter(r => !r.draft && !r.prerelease);
       counts = {
