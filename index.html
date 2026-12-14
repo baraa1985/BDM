@@ -4,60 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BDM — تنزيل التطبيق</title>
-<meta name="description" content="BDM: منزّل الفيديو والملفات لأندرويد — يوتيوب، إنستغرام، تيك توك، فيسبوك، X والروابط المباشرة.">
+<meta name="description" content="BDM: نزّل واستمع من يوتيوب وإنستغرام وتيك توك وفيسبوك وX ومئات المواقع. مجاني وبلا إعلانات.">
+<meta name="theme-color" content="#05050B">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://baraa1985.github.io/BDM/">
 <style>
-  :root { --bg:#0B1117; --surface:#141C24; --border:#22303C; --text:#E6EDF3; --muted:#9AA7B4; --accent:#22D3EE; --on-accent:#06222A; }
+  @font-face { font-family: Plex; src: url(fonts/IBMPlexSansArabic-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Plex; src: url(fonts/IBMPlexSansArabic-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+  :root { --bg:#05050B; --text:#fff; --muted:rgba(255,255,255,.68); --faint:rgba(255,255,255,.5); --ok:#7CF2D0; --on-ok:#08241C; --accent:#C9BCFF; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, "Segoe UI", Tahoma, sans-serif; line-height:1.7; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 48px; }
-  header { display:flex; align-items:center; gap:16px; }
-  header img { width:72px; height:72px; border-radius:18px; }
-  h1 { margin:0; font-size:2rem; }
-  .tag { color:var(--muted); margin:2px 0 0; }
-  .lang { margin-inline-start:auto; background:none; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:8px 12px; font:inherit; cursor:pointer; min-height:44px; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; margin-top:24px; }
-  .download { display:flex; align-items:center; justify-content:center; gap:10px; background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:700; font-size:1.15rem; border-radius:14px; padding:16px; min-height:56px; }
-  .download:focus-visible, .lang:focus-visible, a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-  .meta { color:var(--muted); font-size:.9rem; text-align:center; margin:10px 0 0; }
-  .others { text-align:center; font-size:.9rem; margin:6px 0 0; }
-  .counter { text-align:center; }
-  .counter .num { font-size:3rem; font-weight:800; line-height:1.1; letter-spacing:-1px; font-variant-numeric: tabular-nums; direction:ltr; display:inline-block; }
-  .counter .lbl { color:var(--muted); margin:4px 0 0; }
-  .counter .sub { color:var(--muted); font-size:.9rem; margin:2px 0 0; }
+  html { background: var(--bg); }
+  body { margin:0; color:var(--text); font-family: Plex, system-ui, "Segoe UI", Tahoma, sans-serif; line-height:1.7; overflow-x:hidden; }
+  .glow { position:fixed; border-radius:50%; filter:blur(110px); pointer-events:none; z-index:0; }
+  .g1 { top:-160px; inset-inline-start:-140px; width:440px; height:440px; background:#7B5CFF; opacity:.5; }
+  .g2 { top:120px; inset-inline-end:-160px; width:360px; height:360px; background:#E8A33C; opacity:.3; }
+  main { position:relative; z-index:1; max-width: 760px; margin: 0 auto; padding: 18px 20px 48px; }
+  .glass { background:rgba(255,255,255,.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.08); border-radius:24px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .site { color:var(--faint); font-size:.85rem; direction:ltr; }
+  .lang { font:inherit; color:var(--text); cursor:pointer; border:0; min-height:44px; padding:0 16px; border-radius:22px; }
+  .hero { text-align:center; margin-top:22px; }
+  .hero img { width:96px; height:96px; border-radius:26px; box-shadow:0 20px 50px rgba(255,122,26,.25); }
+  h1 { margin:8px 0 0; font-size:2.5rem; line-height:1.1; letter-spacing:-.5px; }
+  .brand { color:var(--faint); font-size:.78rem; letter-spacing:.2em; direction:ltr; margin:2px 0 0; }
+  .pitch { font-size:1.15rem; margin:12px 0 0; }
+  .download { display:flex; align-items:center; justify-content:center; gap:10px; margin:22px auto 0; max-width:420px; min-height:60px; border-radius:30px; background:var(--ok); color:var(--on-ok); text-decoration:none; font-weight:700; font-size:1.2rem; box-shadow:0 16px 40px rgba(124,242,208,.28); }
+  .meta { color:var(--muted); font-size:.85rem; margin:8px 0 0; min-height:1.4em; }
+  .chips { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chips span { font-size:.8rem; padding:4px 12px; border-radius:15px; }
+  .others { font-size:.85rem; color:var(--muted); margin:10px 0 0; }
   a { color:var(--accent); }
-  h2 { font-size:1.15rem; margin:0 0 8px; }
-  ol, ul { margin:0; padding-inline-start:22px; }
-  li { margin:4px 0; }
-  footer { color:var(--muted); font-size:.85rem; margin-top:28px; }
-  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  [lang-en] { display:none; }
-  html[lang="en"] [lang-ar] { display:none; }
-  html[lang="en"] [lang-en] { display:revert; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .shots { display:flex; gap:16px; margin:40px -20px 0; padding:14px 24px 24px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .shots::-webkit-scrollbar { display:none; }
+  /* Centred when they fit, scrollable from the first one when they don't. */
+  .shots > :first-child { margin-inline-start:auto; } .shots > :last-child { margin-inline-end:auto; }
+  .phone { flex-shrink:0; width:160px; height:320px; border-radius:28px; background:#05050B; box-shadow:0 0 0 5px #1d1b2c, 0 24px 50px rgba(0,0,0,.6); overflow:hidden; position:relative; scroll-snap-align:center; }
+  .phone:nth-child(1) { transform:rotate(-5deg); } .phone:nth-child(3) { transform:rotate(5deg); }
+  .phone i { display:block; }
+  h2 { font-size:1.4rem; margin:40px 0 12px; }
+  .features { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  @media (min-width: 620px) { .features { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  .feature { padding:14px; }
+  .feature b { display:block; margin-top:8px; }
+  .feature p { margin:0; color:var(--muted); font-size:.85rem; line-height:1.6; }
+  .ficon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:rgba(201,188,255,.16); color:var(--accent); }
+  .steps { padding:16px; margin:0; list-style:none; }
+  .steps li { display:flex; gap:12px; align-items:flex-start; }
+  .steps li + li { margin-top:14px; }
+  .steps .n { width:30px; height:30px; border-radius:15px; background:var(--ok); color:var(--on-ok); font-weight:700; display:grid; place-items:center; flex-shrink:0; }
+  .steps p { margin:0; color:var(--muted); font-size:.88rem; }
+  .counter { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 18px; margin-top:14px; border-radius:24px; background:linear-gradient(120deg, rgba(124,242,208,.14), rgba(201,188,255,.12)); box-shadow: inset 0 0 0 1px rgba(124,242,208,.3); }
+  .counter[hidden] { display:none; }
+  .counter .num { font-size:2rem; font-weight:700; line-height:1.1; direction:ltr; display:inline-block; font-variant-numeric:tabular-nums; }
+  .counter p { margin:0; color:var(--muted); font-size:.85rem; }
+  details { margin-top:8px; padding:12px 16px; border-radius:16px; }
+  summary { cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:28px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:""; width:9px; height:9px; border:solid var(--muted); border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform .2s; flex-shrink:0; }
+  details[open] summary::after { transform:rotate(-135deg); }
+  details p { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+  .card { padding:16px 18px; color:rgba(255,255,255,.82); }
+  .contact { display:flex; gap:8px; }
+  .contact a { flex:1; min-height:48px; border-radius:24px; display:grid; place-items:center; color:var(--text); text-decoration:none; font-weight:700; }
+  footer { color:var(--faint); font-size:.8rem; text-align:center; margin-top:32px; }
+  /* One language at a time, whatever an element's own display is. */
+  html:not([lang="en"]) [lang-en], html[lang="en"] [lang-ar] { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } .phone { transform:none !important; } }
 </style>
 </head>
 <body>
+<div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
 <main>
-  <header>
-    <img src="icon.png" alt="" width="72" height="72">
-    <div>
-      <h1>BDM</h1>
-      <p class="tag" style="margin:0;letter-spacing:.08em" dir="ltr">Baraa Download Manager</p>
-      <p class="tag" lang-ar>منزّل الفيديو والملفات لأندرويد</p>
-      <p class="tag" lang-en>Video and file downloader for Android</p>
-    </div>
-    <button class="lang" id="lang" type="button">English</button>
-  </header>
+  <div class="top">
+    <span class="site">baraa1985.github.io/BDM</span>
+    <button class="lang glass" id="lang" type="button">English</button>
+  </div>
 
-  <section class="card" aria-labelledby="dl">
-    <h2 id="dl" class="sr" lang-ar>التنزيل</h2>
-    <h2 class="sr" lang-en>Download</h2>
+  <section class="hero">
+    <img src="icon.png" alt="" width="96" height="96">
+    <h1>BDM</h1>
+    <p class="brand">BARAA DOWNLOAD MANAGER</p>
+    <p class="pitch" lang-ar>نزّل واستمع من كل المواقع،<br>بتصميم جميل وبلا إعلانات</p>
+    <p class="pitch" lang-en>Download and listen from any site,<br>beautifully, with no ads</p>
     <a class="download" id="apk" href="https://github.com/baraa1985/BDM/releases/latest">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M5 20h14"/></svg>
       <span lang-ar>تنزيل لأندرويد</span><span lang-en>Download for Android</span>
     </a>
     <p class="meta" id="meta" aria-live="polite"></p>
+    <div class="chips">
+      <span class="glass" lang-ar>مجاني</span><span class="glass" lang-en>Free</span>
+      <span class="glass" lang-ar>بلا إعلانات</span><span class="glass" lang-en>No ads</span>
+      <span class="glass" lang-ar>عربي وإنجليزي</span><span class="glass" lang-en>Arabic &amp; English</span>
+    </div>
     <p class="others">
       <span lang-ar>هاتف قديم (32-bit)؟</span><span lang-en>Older 32-bit phone?</span>
       <a id="v7" href="https://github.com/baraa1985/BDM/releases/latest">armeabi-v7a</a>
@@ -65,47 +104,130 @@
     </p>
   </section>
 
-  <section class="card counter" aria-labelledby="cnt-ar" hidden id="counter">
-    <h2 id="cnt-ar" class="sr" lang-ar>عدد التنزيلات</h2><h2 class="sr" lang-en>Download count</h2>
-    <div class="num" id="total">0</div>
-    <p class="lbl" lang-ar>مرة نُزّل فيها التطبيق أو حُدّث</p>
-    <p class="lbl" lang-en>downloads and updates</p>
-    <p class="sub" id="latest" aria-live="polite"></p>
+  <!-- Drawings of three screens (not photos): share sheet, a playlist, downloads. -->
+  <div class="shots" aria-hidden="true">
+    <div class="phone">
+      <i style="height:120px;background:linear-gradient(150deg,#E8AC4E,#5E320C)"></i>
+      <i style="position:absolute;inset:0;background:rgba(0,0,0,.5)"></i>
+      <div style="position:absolute;left:7px;right:7px;bottom:9px;border-radius:14px;background:#12102A;padding:9px">
+        <i style="height:6px;width:70%;border-radius:3px;background:rgba(255,255,255,.6)"></i>
+        <i style="margin-top:7px;height:24px;border-radius:8px;background:#7CF2D0"></i>
+        <i style="margin-top:5px;height:24px;border-radius:8px;background:rgba(255,255,255,.08)"></i>
+        <i style="margin-top:5px;height:24px;border-radius:8px;background:rgba(255,255,255,.08)"></i>
+      </div>
+    </div>
+    <div class="phone">
+      <i style="position:absolute;top:-50px;inset-inline-start:-50px;width:210px;height:210px;border-radius:50%;background:#C77F1E;filter:blur(40px);opacity:.6"></i>
+      <div style="position:relative;padding:14px 12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;width:66px;height:66px;border-radius:13px;overflow:hidden">
+          <i style="background:linear-gradient(150deg,#E8AC4E,#5E320C)"></i><i style="background:linear-gradient(150deg,#7CC6F2,#123A66)"></i>
+          <i style="background:linear-gradient(150deg,#FF8FA3,#5A1A2A)"></i><i style="background:linear-gradient(150deg,#EDE6DC,#8F7F6F)"></i>
+        </div>
+        <i style="margin-top:8px;height:8px;width:60%;border-radius:4px;background:#fff"></i>
+        <i style="margin-top:5px;height:5px;width:40%;border-radius:3px;background:rgba(255,255,255,.4)"></i>
+        <i style="margin-top:14px;height:22px;border-radius:7px;background:rgba(255,255,255,.08)"></i>
+        <i style="margin-top:6px;height:22px;border-radius:7px;background:linear-gradient(90deg,rgba(201,188,255,.3),rgba(124,242,208,.15))"></i>
+        <i style="margin-top:6px;height:22px;border-radius:7px;background:rgba(255,255,255,.08)"></i>
+        <i style="margin-top:6px;height:22px;border-radius:7px;background:rgba(255,255,255,.08)"></i>
+        <i style="margin-top:6px;height:22px;border-radius:7px;background:rgba(255,255,255,.08)"></i>
+      </div>
+    </div>
+    <div class="phone">
+      <i style="position:absolute;top:-50px;inset-inline-end:-50px;width:210px;height:210px;border-radius:50%;background:#7B5CFF;filter:blur(40px);opacity:.6"></i>
+      <div style="position:relative;padding:14px 12px">
+        <i style="height:9px;width:50%;border-radius:4px;background:#fff"></i>
+        <div style="margin-top:12px;border-radius:12px;padding:8px;background:rgba(255,255,255,.07)"><i style="height:5px;width:70%;border-radius:3px;background:rgba(255,255,255,.5)"></i><i style="margin-top:7px;height:4px;border-radius:2px;background:linear-gradient(90deg,#7CF2D0 62%,rgba(255,255,255,.15) 62%)"></i></div>
+        <div style="margin-top:8px;border-radius:12px;padding:8px;background:rgba(255,255,255,.07)"><i style="height:5px;width:60%;border-radius:3px;background:rgba(255,255,255,.5)"></i><i style="margin-top:7px;height:4px;border-radius:2px;background:linear-gradient(90deg,#7CF2D0 18%,rgba(255,255,255,.15) 18%)"></i></div>
+        <div style="margin-top:8px;border-radius:12px;padding:8px;background:rgba(255,255,255,.07)"><i style="height:5px;width:75%;border-radius:3px;background:rgba(255,255,255,.5)"></i><i style="margin-top:7px;height:4px;border-radius:2px;background:#7CF2D0"></i></div>
+        <div style="margin-top:8px;border-radius:12px;padding:8px;background:rgba(255,255,255,.07)"><i style="height:5px;width:55%;border-radius:3px;background:rgba(255,255,255,.5)"></i><i style="margin-top:7px;height:4px;border-radius:2px;background:#7CF2D0"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 lang-ar>ماذا يفعل؟</h2><h2 lang-en>What it does</h2>
+  <div class="features">
+    <div class="feature glass"><span class="ficon" aria-hidden="true">⬇</span>
+      <b lang-ar>كل المواقع</b><b lang-en>Every site</b>
+      <p lang-ar>يوتيوب، إنستغرام، تيك توك، فيسبوك، X ومئات غيرها، والروابط المباشرة.</p>
+      <p lang-en>YouTube, Instagram, TikTok, Facebook, X, hundreds more, and direct links.</p></div>
+    <div class="feature glass"><span class="ficon" aria-hidden="true">♪</span>
+      <b lang-ar>استماع في الخلفية</b><b lang-en>Background listening</b>
+      <p lang-ar>والشاشة مطفأة، مع التالي والسابق.</p>
+      <p lang-en>With the screen off, next and previous included.</p></div>
+    <div class="feature glass"><span class="ficon" aria-hidden="true">☰</span>
+      <b lang-ar>قوائمك</b><b lang-en>Your playlists</b>
+      <p lang-ar>قوائم تشغيل خاصة، والمنزّل منها يعمل بلا إنترنت.</p>
+      <p lang-en>Playlists of your own; downloaded songs play offline.</p></div>
+    <div class="feature glass"><span class="ficon" aria-hidden="true">↗</span>
+      <b lang-ar>من زر المشاركة</b><b lang-en>From the Share button</b>
+      <p lang-ar>MP3 أو فيديو بضغطة، وأنت في مكانك.</p>
+      <p lang-en>MP3 or video in a tap, without leaving the app you're in.</p></div>
+    <div class="feature glass"><span class="ficon" aria-hidden="true">◈</span>
+      <b lang-ar>خاصة بك</b><b lang-en>Yours only</b>
+      <p lang-ar>التنزيلات داخل التطبيق، وتحفظ في الاستوديو ما تختاره.</p>
+      <p lang-en>Downloads stay in the app; you save to the gallery what you choose.</p></div>
+    <div class="feature glass"><span class="ficon" aria-hidden="true">↻</span>
+      <b lang-ar>لا يضيع شيء</b><b lang-en>Nothing lost</b>
+      <p lang-ar>يكمل التنزيل تلقائياً بعد انقطاع الإنترنت.</p>
+      <p lang-en>Downloads resume by themselves after the internet drops.</p></div>
+  </div>
+
+  <h2 lang-ar>التثبيت في 3 خطوات</h2><h2 lang-en>Install in 3 steps</h2>
+  <ol class="steps glass" lang-ar>
+    <li><span class="n">1</span><div><b>اضغط «تنزيل لأندرويد»</b><p>ينزل ملف التطبيق إلى هاتفك.</p></div></li>
+    <li><span class="n">2</span><div><b>افتح الملف</b><p>إن سألك الهاتف، اضغط «الإعدادات» ثم فعّل «السماح من هذا المصدر»، وارجع.</p></div></li>
+    <li><span class="n">3</span><div><b>ثبّت وافتح</b><p>بعدها يتحقق التطبيق من التحديثات ويثبّتها بنفسه، فلا حاجة للرجوع هنا.</p></div></li>
+  </ol>
+  <ol class="steps glass" lang-en>
+    <li><span class="n">1</span><div><b>Tap “Download for Android”</b><p>The app file downloads to your phone.</p></div></li>
+    <li><span class="n">2</span><div><b>Open the file</b><p>If your phone asks, tap “Settings”, allow installs from this source, and go back.</p></div></li>
+    <li><span class="n">3</span><div><b>Install and open</b><p>From then on the app checks for updates and installs them itself.</p></div></li>
+  </ol>
+
+  <section class="counter" id="counter" hidden aria-labelledby="cnt">
+    <div>
+      <div class="num" id="total">0</div>
+      <p id="cnt" lang-ar>مرة نُزّل فيها التطبيق أو حُدّث</p><p lang-en>downloads and updates</p>
+      <p id="latest" aria-live="polite"></p>
+    </div>
+    <img src="icon.png" alt="" width="44" height="44" style="border-radius:13px">
   </section>
 
-  <section class="card">
-    <h2 lang-ar>التثبيت</h2><h2 lang-en>Install</h2>
-    <ol lang-ar>
-      <li>اضغط «تنزيل لأندرويد» وافتح الملف بعد اكتماله.</li>
-      <li>إن سألك الهاتف، اسمح بالتثبيت من هذا المصدر.</li>
-      <li>بعد ذلك يتحقق التطبيق من التحديثات ويثبّتها بنفسه.</li>
-    </ol>
-    <ol lang-en>
-      <li>Tap “Download for Android” and open the file when it finishes.</li>
-      <li>If your phone asks, allow installs from this source.</li>
-      <li>From then on the app checks for updates and installs them itself.</li>
-    </ol>
-  </section>
+  <h2 lang-ar>أسئلة شائعة</h2><h2 lang-en>Questions</h2>
+  <div lang-ar>
+    <details class="glass"><summary>هل التطبيق مجاني؟</summary><p>نعم، مجاني بالكامل، بلا إعلانات وبلا اشتراك.</p></details>
+    <details class="glass"><summary>لماذا ليس على Google Play؟</summary><p>قواعد Google Play لا تسمح بتطبيقات التنزيل من يوتيوب، لذلك يُوزَّع BDM من هذه الصفحة مباشرة.</p></details>
+    <details class="glass"><summary>الهاتف يحذّرني من «مصدر غير معروف»، هل هو آمن؟</summary><p>أندرويد يعرض هذا التحذير لأي تطبيق من خارج Google Play. كل إصدارات BDM موقّعة بالمفتاح نفسه، والتطبيق لا يقبل تحديثاً إلا من صفحة GitHub هذه، ويتحقق من بصمته الرقمية (SHA-256) قبل تثبيته.</p></details>
+    <details class="glass"><summary>كيف تصلني التحديثات؟</summary><p>يتحقق التطبيق عند فتحه. إن وُجد إصدار جديد يعرض لك ما الجديد فيه، ويثبّته بعد موافقتك.</p></details>
+    <details class="glass"><summary>أين تُحفظ ملفاتي؟</summary><p>داخل التطبيق، ولا يظهر في الاستوديو إلا ما تحفظه أنت بزر «حفظ في الاستوديو». ويمكنك من الإعدادات جعلها تُحفظ تلقائياً في مجلد Download/BDM.</p></details>
+    <details class="glass"><summary>هل يجمع التطبيق بياناتي؟</summary><p>لا. لا حساب، ولا إعلانات، ولا تتبّع. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p></details>
+  </div>
+  <div lang-en>
+    <details class="glass"><summary>Is it free?</summary><p>Yes, completely: no ads, no subscription.</p></details>
+    <details class="glass"><summary>Why isn't it on Google Play?</summary><p>Google Play's rules don't allow apps that download from YouTube, so BDM is shared from this page.</p></details>
+    <details class="glass"><summary>My phone warns about an “unknown source”. Is it safe?</summary><p>Android shows that warning for any app from outside Google Play. Every BDM version is signed with the same key, and the app only accepts updates from this GitHub page, checking each file's SHA-256 fingerprint before installing it.</p></details>
+    <details class="glass"><summary>How do updates arrive?</summary><p>The app checks when you open it. When there is a new version it shows what's new and installs it once you agree.</p></details>
+    <details class="glass"><summary>Where are my files saved?</summary><p>Inside the app; only what you save with “Save to gallery” shows in your gallery. In Settings you can have them saved to Download/BDM automatically.</p></details>
+    <details class="glass"><summary>Does the app collect my data?</summary><p>No. No account, no ads, no tracking. Details in the <a href="privacy.html">privacy policy</a>.</p></details>
+  </div>
 
-  <section class="card">
-    <h2 lang-ar>ماذا يفعل؟</h2><h2 lang-en>What it does</h2>
-    <ul lang-ar>
-      <li>تنزيل من يوتيوب وإنستغرام وتيك توك وفيسبوك وX ومئات المواقع، والروابط المباشرة.</li>
-      <li>استكمال التنزيل تلقائياً بعد انقطاع الإنترنت.</li>
-      <li>بحث يوتيوب وميوزك، واستماع في الخلفية مع قائمة «التالي».</li>
-      <li>مكتبتي: المفضّلة والسجل والملفات المنزّلة بلا إنترنت.</li>
-    </ul>
-    <ul lang-en>
-      <li>Downloads from YouTube, Instagram, TikTok, Facebook, X, hundreds of sites, and direct links.</li>
-      <li>Resumes automatically after the internet drops.</li>
-      <li>YouTube and Music search, background listening with “up next”.</li>
-      <li>Library: favourites, history and offline downloads.</li>
-    </ul>
-  </section>
+  <h2 lang-ar>خصوصيتك</h2><h2 lang-en>Your privacy</h2>
+  <div class="card glass">
+    <span lang-ar>لا حساب، ولا إعلانات، ولا تتبّع. التطبيق لا يرسل أي معلومات عنك إلى أي جهة، وكل تحديث يُتحقَّق منه ببصمة رقمية قبل تثبيته.</span>
+    <span lang-en>No account, no ads, no tracking. The app sends nothing about you anywhere, and every update is checked by its fingerprint before it is installed.</span>
+    <p style="margin:8px 0 0"><a href="privacy.html"><span lang-ar>قراءة سياسة الخصوصية</span><span lang-en>Read the privacy policy</span></a></p>
+  </div>
+
+  <h2 lang-ar>تواصل معنا</h2><h2 lang-en>Contact</h2>
+  <div class="contact">
+    <a class="glass" href="mailto:appsonline18@gmail.com"><span lang-ar>البريد</span><span lang-en>Email</span></a>
+    <a class="glass" href="https://www.facebook.com/appsonline18/" rel="noopener"><span lang-ar>فيسبوك</span><span lang-en>Facebook</span></a>
+  </div>
 
   <footer>
     <p lang-ar>نزّل فقط المحتوى الذي تملكه أو لديك إذن بتنزيله، والتزم بشروط كل منصة وحقوق النشر.</p>
     <p lang-en>Only download content you own or have permission to download, and follow each platform’s terms and copyright.</p>
+    <p dir="ltr">© BDM · Baraa Abd</p>
   </footer>
 </main>
 <script>
@@ -127,10 +249,10 @@
     if (!release) { m.textContent = ''; return; }
     const apk = release.assets.find(a => /arm64-v8a\.apk$/.test(a.name));
     const size = apk ? (apk.size / 1048576).toFixed(0) + ' MB' : '';
-    const date = new Date(release.published_at).toLocaleDateString(root.lang === 'ar' ? 'ar' : 'en');
+    const v = release.tag_name.replace(/^v/, '');
     m.textContent = root.lang === 'ar'
-      ? `الإصدار ${release.tag_name.replace(/^v/, '')} · ${size} · ${date}`
-      : `Version ${release.tag_name.replace(/^v/, '')} · ${size} · ${date}`;
+      ? `الإصدار ${v} · ${size} · أندرويد 7 وأحدث`
+      : `Version ${v} · ${size} · Android 7 and later`;
     if (apk) document.getElementById('apk').href = apk.browser_download_url;
     const v7 = release.assets.find(a => /armeabi-v7a\.apk$/.test(a.name));
     if (v7) document.getElementById('v7').href = v7.browser_download_url;
@@ -174,6 +296,7 @@
         rel.assets.filter(a => /\.apk$/.test(a.name)).reduce((s, a) => s + a.download_count, 0) - (checks[rel.tag_name] || 0));
       // Test builds (pre-releases) are not public yet: not counted.
       const published = list.filter(r => !r.draft && !r.prerelease);
+      if (!published.length) return;
       counts = {
         total: published.reduce((s, r) => s + apks(r), 0),
         latest: apks(published[0]),
