@@ -54,7 +54,7 @@
   .steps li + li { margin-top:14px; }
   .steps .n { width:30px; height:30px; border-radius:15px; background:var(--ok); color:var(--on-ok); font-weight:700; display:grid; place-items:center; flex-shrink:0; }
   .steps p { margin:0; color:var(--muted); font-size:.88rem; }
-  .counter { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 18px; margin-top:14px; border-radius:24px; background:linear-gradient(120deg, rgba(124,242,208,.14), rgba(201,188,255,.12)); box-shadow: inset 0 0 0 1px rgba(124,242,208,.3); }
+  .counter { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 18px; margin:26px auto 0; max-width:420px; border-radius:24px; background:linear-gradient(120deg, rgba(124,242,208,.14), rgba(201,188,255,.12)); box-shadow: inset 0 0 0 1px rgba(124,242,208,.3); }
   .counter[hidden] { display:none; }
   .counter .num { font-size:2rem; font-weight:700; line-height:1.1; direction:ltr; display:inline-block; font-variant-numeric:tabular-nums; }
   .counter p { margin:0; color:var(--muted); font-size:.85rem; }
@@ -104,6 +104,15 @@
     </p>
   </section>
 
+  <section class="counter" id="counter" hidden aria-labelledby="cnt">
+    <div>
+      <div class="num" id="total">0</div>
+      <p id="cnt" lang-ar>مرة نُزّل فيها التطبيق أو حُدّث</p><p lang-en>downloads and updates</p>
+      <p id="latest" aria-live="polite"></p>
+    </div>
+    <img src="icon.png" alt="" width="44" height="44" style="border-radius:13px">
+  </section>
+
   <!-- Screens of the app (drawn from its designs). -->
   <div class="shots">
     <div class="phone"><img src="shots/share.webp" width="160" height="346" loading="lazy" decoding="async" data-alt-ar="نافذة المشاركة: MP3 أو فيديو فوق التطبيق الآخر" data-alt-en="The share sheet: MP3 or video over the other app" alt="نافذة المشاركة: MP3 أو فيديو فوق التطبيق الآخر"></div>
@@ -151,15 +160,6 @@
     <li><span class="n">2</span><div><b>Open the file</b><p>If your phone asks, tap “Settings”, allow installs from this source, and go back.</p></div></li>
     <li><span class="n">3</span><div><b>Install and open</b><p>From then on the app checks for updates and installs them itself.</p></div></li>
   </ol>
-
-  <section class="counter" id="counter" hidden aria-labelledby="cnt">
-    <div>
-      <div class="num" id="total">0</div>
-      <p id="cnt" lang-ar>مرة نُزّل فيها التطبيق أو حُدّث</p><p lang-en>downloads and updates</p>
-      <p id="latest" aria-live="polite"></p>
-    </div>
-    <img src="icon.png" alt="" width="44" height="44" style="border-radius:13px">
-  </section>
 
   <h2 lang-ar>أسئلة شائعة</h2><h2 lang-en>Questions</h2>
   <div lang-ar>
