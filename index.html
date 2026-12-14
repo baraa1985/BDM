@@ -39,9 +39,9 @@
   .shots::-webkit-scrollbar { display:none; }
   /* Centred when they fit, scrollable from the first one when they don't. */
   .shots > :first-child { margin-inline-start:auto; } .shots > :last-child { margin-inline-end:auto; }
-  .phone { flex-shrink:0; width:160px; height:320px; border-radius:28px; background:#05050B; box-shadow:0 0 0 5px #1d1b2c, 0 24px 50px rgba(0,0,0,.6); overflow:hidden; position:relative; scroll-snap-align:center; }
-  .phone:nth-child(1) { transform:rotate(-5deg); } .phone:nth-child(3) { transform:rotate(5deg); }
-  .phone i { display:block; }
+  .phone { flex-shrink:0; width:160px; height:346px; border-radius:28px; background:#05050B; box-shadow:0 0 0 5px #1d1b2c, 0 24px 50px rgba(0,0,0,.6); overflow:hidden; position:relative; scroll-snap-align:center; }
+  .phone:nth-child(odd) { transform:rotate(-3deg); } .phone:nth-child(even) { transform:rotate(3deg) translateY(10px); }
+  .phone img { display:block; width:100%; height:100%; object-fit:cover; }
   h2 { font-size:1.4rem; margin:40px 0 12px; }
   .features { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
   @media (min-width: 620px) { .features { grid-template-columns:repeat(3, minmax(0,1fr)); } }
@@ -104,44 +104,12 @@
     </p>
   </section>
 
-  <!-- Drawings of three screens (not photos): share sheet, a playlist, downloads. -->
-  <div class="shots" aria-hidden="true">
-    <div class="phone">
-      <i style="height:120px;background:linear-gradient(150deg,#E8AC4E,#5E320C)"></i>
-      <i style="position:absolute;inset:0;background:rgba(0,0,0,.5)"></i>
-      <div style="position:absolute;left:7px;right:7px;bottom:9px;border-radius:14px;background:#12102A;padding:9px">
-        <i style="height:6px;width:70%;border-radius:3px;background:rgba(255,255,255,.6)"></i>
-        <i style="margin-top:7px;height:24px;border-radius:8px;background:#7CF2D0"></i>
-        <i style="margin-top:5px;height:24px;border-radius:8px;background:rgba(255,255,255,.08)"></i>
-        <i style="margin-top:5px;height:24px;border-radius:8px;background:rgba(255,255,255,.08)"></i>
-      </div>
-    </div>
-    <div class="phone">
-      <i style="position:absolute;top:-50px;inset-inline-start:-50px;width:210px;height:210px;border-radius:50%;background:#C77F1E;filter:blur(40px);opacity:.6"></i>
-      <div style="position:relative;padding:14px 12px">
-        <div style="display:grid;grid-template-columns:1fr 1fr;width:66px;height:66px;border-radius:13px;overflow:hidden">
-          <i style="background:linear-gradient(150deg,#E8AC4E,#5E320C)"></i><i style="background:linear-gradient(150deg,#7CC6F2,#123A66)"></i>
-          <i style="background:linear-gradient(150deg,#FF8FA3,#5A1A2A)"></i><i style="background:linear-gradient(150deg,#EDE6DC,#8F7F6F)"></i>
-        </div>
-        <i style="margin-top:8px;height:8px;width:60%;border-radius:4px;background:#fff"></i>
-        <i style="margin-top:5px;height:5px;width:40%;border-radius:3px;background:rgba(255,255,255,.4)"></i>
-        <i style="margin-top:14px;height:22px;border-radius:7px;background:rgba(255,255,255,.08)"></i>
-        <i style="margin-top:6px;height:22px;border-radius:7px;background:linear-gradient(90deg,rgba(201,188,255,.3),rgba(124,242,208,.15))"></i>
-        <i style="margin-top:6px;height:22px;border-radius:7px;background:rgba(255,255,255,.08)"></i>
-        <i style="margin-top:6px;height:22px;border-radius:7px;background:rgba(255,255,255,.08)"></i>
-        <i style="margin-top:6px;height:22px;border-radius:7px;background:rgba(255,255,255,.08)"></i>
-      </div>
-    </div>
-    <div class="phone">
-      <i style="position:absolute;top:-50px;inset-inline-end:-50px;width:210px;height:210px;border-radius:50%;background:#7B5CFF;filter:blur(40px);opacity:.6"></i>
-      <div style="position:relative;padding:14px 12px">
-        <i style="height:9px;width:50%;border-radius:4px;background:#fff"></i>
-        <div style="margin-top:12px;border-radius:12px;padding:8px;background:rgba(255,255,255,.07)"><i style="height:5px;width:70%;border-radius:3px;background:rgba(255,255,255,.5)"></i><i style="margin-top:7px;height:4px;border-radius:2px;background:linear-gradient(90deg,#7CF2D0 62%,rgba(255,255,255,.15) 62%)"></i></div>
-        <div style="margin-top:8px;border-radius:12px;padding:8px;background:rgba(255,255,255,.07)"><i style="height:5px;width:60%;border-radius:3px;background:rgba(255,255,255,.5)"></i><i style="margin-top:7px;height:4px;border-radius:2px;background:linear-gradient(90deg,#7CF2D0 18%,rgba(255,255,255,.15) 18%)"></i></div>
-        <div style="margin-top:8px;border-radius:12px;padding:8px;background:rgba(255,255,255,.07)"><i style="height:5px;width:75%;border-radius:3px;background:rgba(255,255,255,.5)"></i><i style="margin-top:7px;height:4px;border-radius:2px;background:#7CF2D0"></i></div>
-        <div style="margin-top:8px;border-radius:12px;padding:8px;background:rgba(255,255,255,.07)"><i style="height:5px;width:55%;border-radius:3px;background:rgba(255,255,255,.5)"></i><i style="margin-top:7px;height:4px;border-radius:2px;background:#7CF2D0"></i></div>
-      </div>
-    </div>
+  <!-- Screens of the app (drawn from its designs). -->
+  <div class="shots">
+    <div class="phone"><img src="shots/share.webp" width="160" height="346" loading="lazy" decoding="async" data-alt-ar="نافذة المشاركة: MP3 أو فيديو فوق التطبيق الآخر" data-alt-en="The share sheet: MP3 or video over the other app" alt="نافذة المشاركة: MP3 أو فيديو فوق التطبيق الآخر"></div>
+    <div class="phone"><img src="shots/playlist.webp" width="160" height="346" loading="lazy" decoding="async" data-alt-ar="قائمة تشغيل خاصة" data-alt-en="A playlist of your own" alt="قائمة تشغيل خاصة"></div>
+    <div class="phone"><img src="shots/browser.webp" width="160" height="346" loading="lazy" decoding="async" data-alt-ar="الجودات بجانب زر التنزيل في المتصفح" data-alt-en="Qualities beside the Download button in the browser" alt="الجودات بجانب زر التنزيل في المتصفح"></div>
+    <div class="phone"><img src="shots/downloads.webp" width="160" height="346" loading="lazy" decoding="async" data-alt-ar="التنزيلات داخل التطبيق وزر الحفظ في الاستوديو" data-alt-en="Downloads kept in the app, with Save to gallery" alt="التنزيلات داخل التطبيق وزر الحفظ في الاستوديو"></div>
   </div>
 
   <h2 lang-ar>ماذا يفعل؟</h2><h2 lang-en>What it does</h2>
@@ -237,6 +205,7 @@
     root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
     btn.textContent = l === 'ar' ? 'English' : 'العربية';
     document.title = l === 'ar' ? 'BDM — تنزيل التطبيق' : 'BDM — Download';
+    document.querySelectorAll('[data-alt-ar]').forEach(img => { img.alt = img.dataset[l === 'ar' ? 'altAr' : 'altEn']; });
     showMeta();
     if (counts) { showCounter(); document.getElementById('total').textContent = fmt(counts.total); }
   }
