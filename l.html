@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة تشغيل — BDM</title>
+<meta name="description" content="قائمة تشغيل من صديق، تفتحها في BDM.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#05050B">
+<link rel="icon" href="icon.png">
+<style>
+  @font-face { font-family: Plex; src: url(fonts/IBMPlexSansArabic-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Plex; src: url(fonts/IBMPlexSansArabic-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+  :root { --bg:#05050B; --text:#fff; --muted:rgba(255,255,255,.7); --faint:rgba(255,255,255,.55); --ok:#7CF2D0; --ink:#160F33; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin:0; color:var(--text); font-family: Plex, system-ui, "Segoe UI", Tahoma, sans-serif; line-height:1.6; overflow-x:hidden; }
+  .glow { position:fixed; border-radius:50%; filter:blur(110px); pointer-events:none; }
+  .g1 { top:-160px; right:-140px; width:440px; height:440px; background:#7B5CFF; opacity:.5; }
+  .g2 { top:300px; left:-160px; width:360px; height:360px; background:#E8A33C; opacity:.25; }
+  main { position:relative; max-width:440px; margin:0 auto; padding:18px 20px 48px; text-align:center; }
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .top a { display:flex; align-items:center; gap:8px; color:var(--text); text-decoration:none; font-weight:700; min-height:44px; }
+  .top img { width:30px; height:30px; border-radius:9px; }
+  .lang { font:inherit; color:var(--text); cursor:pointer; border:0; min-height:44px; padding:0 16px; border-radius:22px; background:rgba(255,255,255,.08); }
+  .cover { width:128px; height:128px; border-radius:28px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; margin:26px auto 0; box-shadow:0 20px 50px rgba(0,0,0,.5); }
+  .from { color:var(--muted); font-size:.9rem; margin:16px 0 0; }
+  h1 { margin:0; font-size:1.8rem; line-height:1.3; overflow-wrap:anywhere; }
+  .count { color:var(--muted); font-size:.9rem; margin:2px 0 0; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:9px; min-height:54px; border-radius:27px; text-decoration:none; font-weight:700; padding:0 16px; }
+  .open { margin-top:22px; background:#fff; color:var(--ink); font-size:1.1rem; }
+  .get { margin-top:10px; color:var(--ok); border:1.5px solid rgba(124,242,208,.6); }
+  .hint { color:var(--faint); font-size:.82rem; margin:10px 0 0; }
+  ol { list-style:none; margin:26px 0 0; padding:0; text-align:start; }
+  li a, li div.row { display:flex; align-items:center; gap:12px; min-height:62px; color:var(--text); text-decoration:none; border-radius:16px; padding:4px 6px; }
+  li a:hover { background:rgba(255,255,255,.06); }
+  .n { width:24px; flex-shrink:0; text-align:center; color:var(--faint); font-size:.85rem; font-weight:700; }
+  .tile { width:46px; height:46px; border-radius:13px; flex-shrink:0; display:grid; place-items:center; color:rgba(255,255,255,.9); }
+  .t { min-width:0; } .t b, .t span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .t b { font-size:.97rem; } .t span { color:var(--muted); font-size:.8rem; }
+  a:focus-visible, button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  [hidden] { display:none !important; }
+  html:not([lang="en"]) [lang-en], html[lang="en"] [lang-ar] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+<main>
+  <div class="top">
+    <a href="./"><img src="icon.png" alt="">BDM</a>
+    <button class="lang" id="lang" type="button">English</button>
+  </div>
+
+  <section id="list" hidden>
+    <div class="cover" id="cover" aria-hidden="true"></div>
+    <p class="from"><span lang-ar>وصلتك قائمة تشغيل</span><span lang-en>A playlist for you</span></p>
+    <h1 id="name" dir="auto"></h1>
+    <p class="count" id="count"></p>
+    <a class="btn open" id="open" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>
+      <span lang-ar>افتحها في BDM</span><span lang-en>Open it in BDM</span>
+    </a>
+    <a class="btn get" href="./">
+      <span lang-ar>ليس لديك BDM؟ حمّله مجاناً</span><span lang-en>No BDM yet? It's free</span>
+    </a>
+    <p class="hint">
+      <span lang-ar>لأندرويد. إن لم تُفتح القائمة فحدّث BDM أولاً، ثم اضغط الزر من جديد.</span>
+      <span lang-en>For Android. If the playlist doesn't open, update BDM first, then tap the button again.</span>
+    </p>
+    <ol id="songs"></ol>
+  </section>
+
+  <section id="bad" hidden>
+    <h1 style="margin-top:70px"><span lang-ar>لم نستطع قراءة هذه القائمة</span><span lang-en>This playlist can't be read</span></h1>
+    <p class="from"><span lang-ar>الرابط ناقص أو تالف. اطلب من صديقك إرساله من جديد.</span><span lang-en>The link is incomplete. Ask your friend to send it again.</span></p>
+    <a class="btn get" href="./"><span lang-ar>صفحة BDM</span><span lang-en>The BDM page</span></a>
+  </section>
+  <noscript><p class="from" lang-ar>تحتاج هذه الصفحة إلى JavaScript لعرض القائمة.</p></noscript>
+</main>
+<script>
+  // The list is inside the link, after "#". Browsers keep that part to
+  // themselves: neither this site nor anyone else receives it.
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  const colours = [['#E8AC4E','#5E320C'], ['#7CC6F2','#123A66'], ['#FF8FA3','#5A1A2A'], ['#B9A2FF','#34216B'], ['#7CF2D0','#0E4F46'], ['#EDE6DC','#8F7F6F']];
+  const paint = i => `linear-gradient(140deg, ${colours[i % 6][0]}, ${colours[i % 6][1]})`;
+  let total = 0;
+
+  function setLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    $('lang').textContent = l === 'ar' ? 'English' : 'العربية';
+    $('count').textContent = l === 'ar' ? `${total} مقطع` : `${total} ${total === 1 ? 'track' : 'tracks'}`;
+  }
+  $('lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+
+  /** Unpacks at most 400 KB, so a small link can't unfold into a huge one. */
+  async function unpack(data) {
+    if (!/^[A-Za-z0-9_-]+z$/.test(data)) throw 0;
+    const raw = atob(data.slice(0, -1).replace(/-/g, '+').replace(/_/g, '/'));
+    const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
+    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    const parts = []; let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.length;
+      if (size > 400 * 1024) { reader.cancel(); throw 0; }
+      parts.push(value);
+    }
+    return JSON.parse(await new Blob(parts).text());
+  }
+
+  /** A web page, or null: a link made by someone else can hold anything. */
+  function pageOf(ref) {
+    if (/^[\w-]{6,20}$/.test(ref)) return 'https://www.youtube.com/watch?v=' + ref;
+    try { const u = new URL(ref); return /^https?:$/.test(u.protocol) ? u.href : null; } catch { return null; }
+  }
+
+  async function show() {
+    $('list').hidden = $('bad').hidden = true;
+    const data = location.hash.slice(1);
+    try {
+      const [v, name, rows] = await unpack(data);
+      if (v !== 1 || typeof name !== 'string' || !Array.isArray(rows)) throw 0;
+      const songs = rows.slice(0, 500)
+        .filter(r => Array.isArray(r) && typeof r[0] === 'string' && typeof r[1] === 'string' && pageOf(r[0]));
+      if (!songs.length) throw 0;
+      total = songs.length;
+      // textContent everywhere: names are shown, never run.
+      $('name').textContent = name.slice(0, 80) || (root.lang === 'ar' ? 'قائمة من صديق' : 'Playlist from a friend');
+      $('cover').replaceChildren(...[0, 1, 2, 3].map(i => { const d = document.createElement('i'); d.style.background = paint(i); return d; }));
+      $('songs').replaceChildren(...songs.map((r, i) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = pageOf(r[0]); a.target = '_blank'; a.rel = 'noopener noreferrer';
+        const n = document.createElement('span'); n.className = 'n'; n.textContent = i + 1;
+        const tile = document.createElement('span'); tile.className = 'tile'; tile.style.background = paint(i); tile.textContent = '♪'; tile.setAttribute('aria-hidden', 'true');
+        const t = document.createElement('span'); t.className = 't';
+        const b = document.createElement('b'); b.dir = 'auto'; b.textContent = r[1].slice(0, 120); t.append(b);
+        if (typeof r[2] === 'string') { const s = document.createElement('span'); s.dir = 'auto'; s.textContent = r[2].slice(0, 60); t.append(s); }
+        a.append(n, tile, t); li.append(a); return li;
+      }));
+      // Chrome on Android wants an intent link (and offers the download page
+      // when BDM isn't there); other browsers know the app's own one.
+      $('open').href = /Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent)
+        ? `intent://list/${data}#Intent;scheme=bdm;package=com.appsonline18.bdm;S.browser_fallback_url=${encodeURIComponent(new URL('./', location.href).href)};end`
+        : `bdm://list/${data}`;
+      $('list').hidden = false;
+    } catch { $('bad').hidden = false; }
+    setLang(root.lang);
+  }
+  addEventListener('hashchange', show);
+  if (!/^ar\b/i.test(navigator.language)) root.lang = 'en';
+  show();
+</script>
+</body>
+</html>
