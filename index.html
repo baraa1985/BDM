@@ -54,10 +54,18 @@
   .steps li + li { margin-top:14px; }
   .steps .n { width:30px; height:30px; border-radius:15px; background:var(--ok); color:var(--on-ok); font-weight:700; display:grid; place-items:center; flex-shrink:0; }
   .steps p { margin:0; color:var(--muted); font-size:.88rem; }
-  .counter { display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:18px; margin:26px auto 0; max-width:420px; border-radius:24px; background:linear-gradient(120deg, rgba(124,242,208,.14), rgba(201,188,255,.12)); box-shadow: inset 0 0 0 1px rgba(124,242,208,.3); }
+  .counter { display:flex; flex-direction:column; align-items:center; text-align:center; margin:26px auto 0; max-width:420px; border-radius:24px; background:linear-gradient(120deg, rgba(124,242,208,.14), rgba(201,188,255,.12)); box-shadow: inset 0 0 0 1px rgba(124,242,208,.3); }
   .counter[hidden] { display:none; }
   .counter .num { font-size:2.6rem; font-weight:700; line-height:1.1; direction:ltr; display:inline-block; font-variant-numeric:tabular-nums; }
   .counter p { margin:0; color:var(--muted); font-size:.85rem; }
+  .counter .sum { padding:16px 16px 14px; }
+  .version { align-self:stretch; display:flex; align-items:center; gap:10px; min-height:48px; padding:0 16px; border-top:1px solid rgba(255,255,255,.12); font-weight:700; color:rgba(255,255,255,.78); }
+  .version[hidden] { display:none; }
+  .version .v { direction:ltr; color:inherit; }
+  .version .tag { font-size:.74rem; padding:1px 10px; border-radius:11px; background:rgba(255,255,255,.12); }
+  .version .got { margin-inline-start:auto; display:flex; align-items:center; gap:6px; font-size:1.1rem; font-variant-numeric:tabular-nums; }
+  .version.now .v { color:var(--text); } .version.now .got { color:var(--ok); } .version.now .tag { background:var(--ok); color:var(--on-ok); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   details { margin-top:8px; padding:12px 16px; border-radius:16px; }
   summary { cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:28px; }
   summary::-webkit-details-marker { display:none; }
@@ -98,17 +106,26 @@
       <span class="glass" lang-ar>عربي وإنجليزي</span><span class="glass" lang-en>Arabic &amp; English</span>
     </div>
     <p class="others">
-      <span lang-ar>هاتف قديم (32-bit)؟</span><span lang-en>Older 32-bit phone?</span>
+      <span lang-ar>هاتف قديم (<bdi>32-bit</bdi>)؟</span><span lang-en>Older 32-bit phone?</span>
       <a id="v7" href="https://github.com/baraa1985/BDM/releases/latest">armeabi-v7a</a>
       · <a href="https://github.com/baraa1985/BDM/releases/latest"><span lang-ar>كل الملفات</span><span lang-en>All files</span></a>
     </p>
   </section>
 
   <section class="counter" id="counter" hidden aria-labelledby="cnt">
-    <div>
+    <div class="sum">
       <div class="num" id="total">0</div>
       <p id="cnt" lang-ar>مرة نُزّل فيها التطبيق أو حُدّث</p><p lang-en>downloads and updates</p>
-      <p id="latest" aria-live="polite"></p>
+    </div>
+    <div class="version now" id="now">
+      <span class="v"></span>
+      <span class="tag" lang-ar>الحالي</span><span class="tag" lang-en>Current</span>
+      <span class="got"><span class="n"></span><span class="sr" lang-ar>مرة</span><span class="sr" lang-en>downloads</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+    </div>
+    <div class="version" id="before" hidden>
+      <span class="v"></span>
+      <span class="tag" lang-ar>السابق</span><span class="tag" lang-en>Previous</span>
+      <span class="got"><span class="n"></span><span class="sr" lang-ar>مرة</span><span class="sr" lang-en>downloads</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
     </div>
   </section>
 
@@ -219,7 +236,7 @@
     const size = apk ? (apk.size / 1048576).toFixed(0) + ' MB' : '';
     const v = release.tag_name.replace(/^v/, '');
     m.textContent = root.lang === 'ar'
-      ? `الإصدار ${v} · ${size} · أندرويد 7 وأحدث`
+      ? `الإصدار ${v} · \u2066${size}\u2069 · أندرويد 7 وأحدث`
       : `Version ${v} · ${size} · Android 7 and later`;
     if (apk) document.getElementById('apk').href = apk.browser_download_url;
     const v7 = release.assets.find(a => /armeabi-v7a\.apk$/.test(a.name));
@@ -238,9 +255,14 @@
   function showCounter() {
     if (!counts) return;
     document.getElementById('counter').hidden = false;
-    document.getElementById('latest').textContent = root.lang === 'ar'
-      ? `منها ${fmt(counts.latest)} للإصدار ${counts.version}`
-      : `${fmt(counts.latest)} of them for version ${counts.version}`;
+    // The two newest versions; the first release ever has none before it.
+    ['now', 'before'].forEach((id, i) => {
+      const row = document.getElementById(id), v = counts.versions[i];
+      row.hidden = !v;
+      if (!v) return;
+      row.querySelector('.v').textContent = v.name;
+      row.querySelector('.n').textContent = fmt(v.count);
+    });
   }
   function countUp(target) {
     const el = document.getElementById('total');
@@ -263,12 +285,12 @@
       const apks = rel => Math.max(0,
         rel.assets.filter(a => /\.apk$/.test(a.name)).reduce((s, a) => s + a.download_count, 0) - (checks[rel.tag_name] || 0));
       // Test builds (pre-releases) are not public yet: not counted.
-      const published = list.filter(r => !r.draft && !r.prerelease);
+      const published = list.filter(r => !r.draft && !r.prerelease)
+        .sort((a, b) => b.published_at.localeCompare(a.published_at));
       if (!published.length) return;
       counts = {
         total: published.reduce((s, r) => s + apks(r), 0),
-        latest: apks(published[0]),
-        version: published[0].tag_name.replace(/^v/, ''),
+        versions: published.slice(0, 2).map(r => ({ name: r.tag_name.replace(/^v/, ''), count: apks(r) })),
       };
       showCounter();
       countUp(counts.total);
